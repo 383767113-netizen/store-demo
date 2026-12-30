@@ -24,13 +24,13 @@ button{border:0;border-radius:50px;padding:12px 34px;background:#123f36;color:wh
  if(!window.crypto || !crypto.subtle){msg.textContent="当前浏览器无法打开加密演示，请用系统浏览器打开原链接。";return}
  try{
    const key=await crypto.subtle.importKey('raw',Uint8Array.from(keyText.match(/../g), s=>parseInt(s,16)),'AES-GCM',false,['decrypt']);
-   const response=await fetch('./content-v4.bin',{credentials:'omit',cache:'default',referrerPolicy:'no-referrer'});
+   const response=await fetch('./content-v5.bin',{credentials:'omit',cache:'default',referrerPolicy:'no-referrer'});
    if(!response.ok) throw Error('download');
    const data=new Uint8Array(await response.arrayBuffer());
    const original=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));
    const hash=await crypto.subtle.digest('SHA-256',original);
    const digest=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
-   if(digest!=='b241a1812bffde4e6248c86a8dfd0d9723b570d3af8b01e593fd6297e7b72e88') throw Error('version');
+   if(digest!=='f1592ebda1b6d5d5b73df4349a8487a1e667eb0387882015942195f8ee36dcea') throw Error('version');
    const html=new TextDecoder('utf-8',{fatal:true}).decode(original);
    // Open the verified original in this page. Chapter links must preserve the share fragment.
    document.open();
